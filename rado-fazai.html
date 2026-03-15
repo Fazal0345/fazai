@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rado FazAi</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+[data-theme="dark"]{--bg:#080812;--panel:#0f0f1e;--panel2:#141428;--card:#1a1a32;--border:#1e1e40;--text:#e8e8ff;--text2:#8888b0;--text3:#4a4a70;--input:#141428;}
+[data-theme="light"]{--bg:#f0f0ff;--panel:#ffffff;--panel2:#f5f5ff;--card:#eaeaff;--border:#d0d0ee;--text:#1a1a3e;--text2:#5555aa;--text3:#9999cc;--input:#fff;}
+:root{--ac:#6c63ff;--ac2:#ff6b9d;--ac3:#00d4aa;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;max-width:100%;overflow-x:hidden;font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;height:52px;}
+.logo{font-size:18px;font-weight:900;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hdr-right{display:flex;gap:6px;align-items:center;}
+.hbtn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:8px;cursor:pointer;font-size:11px;font-weight:700;font-family:'Outfit',sans-serif;}
+.hbtn-pro{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:11px;font-weight:800;font-family:'Outfit',sans-serif;}
+
+/* PAGES */
+.page{display:none;width:100%;padding:12px 12px 75px;}
+.page.active{display:block;}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--border);display:flex;z-index:100;height:58px;}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-size:9px;font-weight:700;color:var(--text2);border:none;background:none;font-family:'Outfit',sans-serif;}
+.bni.on,.bni:hover{color:var(--ac);}
+.bni-ico{font-size:18px;}
+
+/* CARD */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:10px;width:100%;}
+.card-t{font-size:10px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:9px;}
+
+/* PROMPT */
+.prompt-ta{width:100%;background:var(--input);border:1.5px solid var(--border);border-radius:10px;padding:11px;color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;resize:none;height:90px;outline:none;display:block;}
+.prompt-ta:focus{border-color:var(--ac);}
+.prompt-ta::placeholder{color:var(--text3);}
+.prow{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;}
+.pbtn{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:5px 9px;border-radius:7px;cursor:pointer;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;}
+.pbtn:hover{border-color:var(--ac);color:var(--ac);}
+.cc{font-size:10px;color:var(--text3);margin-left:auto;align-self:center;}
+
+/* STYLES */
+.stgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;}
+.st{background:var(--panel2);border:1.5px solid var(--border);border-radius:8px;padding:6px 2px;text-align:center;cursor:pointer;}
+.st.on{border-color:var(--ac);background:rgba(108,99,255,0.1);}
+.st-i{font-size:16px;display:block;margin-bottom:1px;}
+.st-n{font-size:7px;font-weight:700;color:var(--text2);}
+.st.on .st-n{color:var(--ac);}
+
+/* SIZE */
+.szgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.sz{background:var(--panel2);border:1.5px solid var(--border);border-radius:8px;padding:7px 4px;text-align:center;cursor:pointer;}
+.sz.on{border-color:var(--ac3);}
+.sz-l{font-size:9px;font-weight:800;color:var(--text2);display:block;}
+.sz.on .sz-l{color:var(--ac3);}
+.sz-s{font-size:8px;color:var(--text3);}
+
+/* INPUTS */
+.inp{width:100%;background:var(--input);border:1.5px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text);font-family:'Outfit',sans-serif;font-size:12px;outline:none;margin-top:6px;}
+.inp:focus{border-color:var(--ac);}
+.inp::placeholder{color:var(--text3);}
+.lbl{font-size:10px;font-weight:700;color:var(--text2);display:block;margin-top:8px;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+select.inp{cursor:pointer;}
+
+/* QUOTA */
+.quota{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:9px;padding:8px 11px;}
+.qbar{flex:1;height:5px;background:var(--border);border-radius:3px;}
+.qfill{height:100%;background:linear-gradient(90deg,var(--ac3),var(--ac));border-radius:3px;transition:width 0.4s;}
+.qtxt{font-size:10px;font-weight:800;color:var(--ac3);}
+
+/* GEN BTN */
+.gbtn{width:100%;padding:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:none;border-radius:11px;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;cursor:pointer;margin-top:4px;}
+.gbtn:disabled{opacity:0.6;cursor:not-allowed;}
+
+/* RESULT */
+.result{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+.res-hdr{padding:10px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.res-t{font-size:11px;font-weight:700;color:var(--text2);}
+.img-area{min-height:240px;display:flex;align-items:center;justify-content:center;padding:14px;}
+.empty{text-align:center;color:var(--text3);}
+.empty-i{font-size:44px;opacity:0.25;margin-bottom:8px;}
+.empty-t{font-size:13px;font-weight:600;}
+#genImg{width:100%;border-radius:9px;display:none;}
+.loader{display:none;text-align:center;}
+.loader.on{display:block;}
+.spin{width:44px;height:44px;border:3px solid var(--border);border-top-color:var(--ac);border-radius:50%;animation:sp 0.9s linear infinite;margin:0 auto 10px;}
+@keyframes sp{to{transform:rotate(360deg);}}
+.load-t{font-size:12px;font-weight:600;color:var(--text2);}
+.load-b{width:160px;height:3px;background:var(--border);border-radius:2px;margin:8px auto;overflow:hidden;}
+.load-p{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:2px;animation:lp 2s ease infinite;}
+@keyframes lp{0%{width:5%}50%{width:75%}100%{width:95%}}
+.load-s{font-size:10px;color:var(--ac);margin-top:5px;font-weight:600;}
+.tools{padding:9px 12px;border-top:1px solid var(--border);display:none;gap:6px;flex-wrap:wrap;}
+.tools.on{display:flex;}
+.tool{background:var(--card);border:1px solid var(--border);color:var(--text2);padding:6px 10px;border-radius:7px;cursor:pointer;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;}
+.tool:hover{border-color:var(--ac3);color:var(--ac3);}
+
+/* IDEAS */
+.ideas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;}
+.ideas::-webkit-scrollbar{height:3px;}
+.ideas::-webkit-scrollbar-thumb{background:var(--border);}
+.idea{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:7px 9px;cursor:pointer;flex-shrink:0;min-width:85px;}
+.idea:hover{border-color:var(--ac2);}
+.idea-i{font-size:13px;display:block;margin-bottom:2px;}
+.idea-t{font-size:9px;font-weight:600;color:var(--text2);}
+
+/* SUGG */
+.suggs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.sugg{background:var(--panel2);border:1px solid var(--border);color:var(--text2);padding:3px 8px;border-radius:14px;font-size:9px;cursor:pointer;}
+.sugg:hover{border-color:var(--ac);color:var(--ac);}
+
+/* GALLERY */
+.gal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.gal-t{font-size:17px;font-weight:800;}
+.gfiltrs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.gf{background:var(--panel);border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:16px;cursor:pointer;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;}
+.gf.on,.gf:hover{background:var(--ac);border-color:var(--ac);color:#fff;}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;}
+.gitem{border-radius:9px;overflow:hidden;position:relative;aspect-ratio:1;background:var(--card);}
+.gitem img{width:100%;height:100%;object-fit:cover;}
+.gover{position:absolute;inset:0;background:rgba(0,0,0,0.6);opacity:0;transition:opacity 0.2s;display:flex;align-items:flex-end;padding:7px;}
+.gitem:hover .gover,.gitem:active .gover{opacity:1;}
+.gbtns{display:flex;gap:4px;}
+.gbx{background:rgba(255,255,255,0.15);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;}
+.gempty{grid-column:1/-1;text-align:center;padding:40px;color:var(--text3);}
+
+/* EDITOR */
+.edit-t{font-size:17px;font-weight:800;margin-bottom:10px;}
+.etools{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.etool{background:var(--panel);border:1px solid var(--border);color:var(--text2);padding:6px 10px;border-radius:7px;cursor:pointer;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;}
+.etool:hover{border-color:var(--ac);color:var(--ac);}
+.ecanvas{background:#000;border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:220px;margin-bottom:10px;}
+#editCanvas{max-width:100%;max-height:280px;display:none;}
+.ecmt{color:var(--text3);font-size:12px;text-align:center;}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px;}
+.filtr{background:var(--panel2);border:1.5px solid var(--border);border-radius:7px;padding:7px;text-align:center;cursor:pointer;font-size:10px;font-weight:700;color:var(--text2);}
+.filtr.on,.filtr:hover{border-color:var(--ac2);color:var(--ac2);}
+.sldr-w{margin-bottom:8px;}
+.sldr-l{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:var(--text2);margin-bottom:3px;}
+.sldr-v{color:var(--ac);}
+input[type=range]{width:100%;accent-color:var(--ac);}
+.col-row{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0;}
+.csw{width:24px;height:24px;border-radius:5px;cursor:pointer;border:2px solid transparent;}
+.csw.on,.csw:hover{border-color:#fff;}
+.abtn{width:100%;padding:9px;background:var(--ac);color:#fff;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;cursor:pointer;margin-top:5px;}
+
+/* TEMPLATES */
+.tpl-t{font-size:17px;font-weight:800;margin-bottom:10px;}
+.tcats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.tcat{background:var(--panel);border:1px solid var(--border);color:var(--text2);padding:5px 10px;border-radius:16px;cursor:pointer;font-size:10px;font-weight:700;font-family:'Outfit',sans-serif;}
+.tcat.on,.tcat:hover{background:var(--ac);border-color:var(--ac);color:#fff;}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.tcard{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;}
+.tcard:hover{border-color:var(--ac);}
+.tprev{height:80px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;}
+.tbadge{position:absolute;top:5px;right:5px;font-size:8px;font-weight:800;padding:2px 6px;border-radius:8px;}
+.tbf{background:var(--ac3);color:#000;}
+.tbh{background:var(--ac2);color:#fff;}
+.tlbl{padding:8px 10px;}
+.tn{font-size:11px;font-weight:700;}
+.ts{font-size:9px;color:var(--text2);}
+
+/* SETTINGS */
+.set-s{background:var(--panel);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:10px;}
+.set-h{padding:12px 14px;border-bottom:1px solid var(--border);font-size:12px;font-weight:700;}
+.set-i{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.set-i:last-child{border-bottom:none;}
+.si-l{font-size:12px;font-weight:600;}
+.si-s{font-size:10px;color:var(--text2);margin-top:1px;}
+.tog{width:40px;height:22px;background:var(--border);border-radius:11px;cursor:pointer;position:relative;transition:background 0.3s;flex-shrink:0;}
+.tog.on{background:var(--ac);}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:left 0.3s;box-shadow:0 1px 4px rgba(0,0,0,0.3);}
+.tog.on::after{left:20px;}
+
+/* MODAL */
+.moverlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:none;align-items:flex-end;justify-content:center;padding-bottom:60px;}
+.moverlay.on{display:flex;}
+.modal{background:var(--panel);border-radius:16px 16px 0 0;padding:16px;width:100%;max-width:480px;}
+.mc{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;}
+.mimg{width:100%;border-radius:9px;margin:10px 0;}
+.macts{display:flex;gap:6px;}
+.mact{flex:1;padding:9px;border-radius:8px;border:none;font-family:'Outfit',sans-serif;font-weight:700;font-size:12px;cursor:pointer;}
+.mdl{background:var(--ac);color:#fff;}
+.mfv{background:var(--panel2);border:1px solid var(--border);color:var(--text);}
+.msh{background:var(--ac2);color:#fff;}
+
+/* TOAST */
+.toast{position:fixed;bottom:68px;left:10px;right:10px;background:var(--card);border:1px solid var(--ac);color:var(--text);padding:10px 15px;border-radius:10px;font-size:12px;font-weight:700;transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:1000;text-align:center;}
+.toast.on{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">Rado FazAi 🎨</div>
+  <div class="hdr-right">
+    <button class="hbtn" onclick="toggleTheme()" id="thBtn">🌙</button>
+    <button class="hbtn" onclick="toggleLang()" id="lgBtn">اردو</button>
+    <button class="hbtn-pro" onclick="toast('💎 Pro جلد آئے گا — $2.99!')">✨ Pro</button>
+  </div>
+</div>
+
+<!-- GENERATE PAGE -->
+<div class="page active" id="p-gen">
+
+  <!-- IDEAS -->
+  <div class="card">
+    <div class="card-t en">💡 Daily Ideas</div>
+    <div class="card-t ur" style="display:none">💡 روزانہ خیالات</div>
+    <div class="ideas" id="ideasWrap"></div>
+  </div>
+
+  <!-- PROMPT -->
+  <div class="card">
+    <div class="card-t en">✍️ Your Prompt</div>
+    <div class="card-t ur" style="display:none">✍️ اپنا خیال لکھیں</div>
+    <textarea class="prompt-ta" id="promptInp" placeholder="e.g. A beautiful mosque at sunset, photorealistic..." maxlength="500" oninput="document.getElementById('cc').textContent=this.value.length+'/500'"></textarea>
+    <div class="prow">
+      <button class="pbtn" onclick="randPrompt()">🎲 <span class="en">Random</span><span class="ur" style="display:none">بے ترتیب</span></button>
+      <button class="pbtn" onclick="improveP()">✨ <span class="en">Improve</span><span class="ur" style="display:none">بہتر</span></button>
+      <button class="pbtn" onclick="document.getElementById('promptInp').value='';document.getElementById('cc').textContent='0/500'">🗑</button>
+      <span class="cc" id="cc">0/500</span>
+    </div>
+    <div class="suggs" id="suggsWrap"></div>
+  </div>
+
+  <!-- STYLES -->
+  <div class="card">
+    <div class="card-t en">🎨 Art Style</div>
+    <div class="card-t ur" style="display:none">🎨 آرٹ اسٹائل</div>
+    <div class="stgrid">
+      <div class="st on" onclick="setSt(this,'realistic photo, highly detailed')"><span class="st-i">📷</span><div class="st-n">Realistic</div></div>
+      <div class="st" onclick="setSt(this,'anime style, vibrant')"><span class="st-i">🎌</span><div class="st-n">Anime</div></div>
+      <div class="st" onclick="setSt(this,'cartoon style, colorful')"><span class="st-i">🎨</span><div class="st-n">Cartoon</div></div>
+      <div class="st" onclick="setSt(this,'oil painting, textured')"><span class="st-i">🖼</span><div class="st-n">Oil Paint</div></div>
+      <div class="st" onclick="setSt(this,'watercolor, soft')"><span class="st-i">💧</span><div class="st-n">Watercolor</div></div>
+      <div class="st" onclick="setSt(this,'pencil sketch, detailed')"><span class="st-i">✏️</span><div class="st-n">Sketch</div></div>
+      <div class="st" onclick="setSt(this,'3d render, octane, 8k')"><span class="st-i">🎮</span><div class="st-n">3D</div></div>
+      <div class="st" onclick="setSt(this,'cinematic, dramatic')"><span class="st-i">🎬</span><div class="st-n">Cinema</div></div>
+      <div class="st" onclick="setSt(this,'fantasy art, magical')"><span class="st-i">🔮</span><div class="st-n">Fantasy</div></div>
+      <div class="st" onclick="setSt(this,'neon, cyberpunk')"><span class="st-i">🌃</span><div class="st-n">Neon</div></div>
+      <div class="st" onclick="setSt(this,'Islamic geometric art')"><span class="st-i">🕌</span><div class="st-n">Islamic</div></div>
+      <div class="st" onclick="setSt(this,'minimalist, clean')"><span class="st-i">⬜</span><div class="st-n">Minimal</div></div>
+      <div class="st" onclick="setSt(this,'vintage retro')"><span class="st-i">📻</span><div class="st-n">Vintage</div></div>
+      <div class="st" onclick="setSt(this,'abstract colorful')"><span class="st-i">🌀</span><div class="st-n">Abstract</div></div>
+      <div class="st" onclick="setSt(this,'portrait photography')"><span class="st-i">👤</span><div class="st-n">Portrait</div></div>
+    </div>
+  </div>
+
+  <!-- SIZE -->
+  <div class="card">
+    <div class="card-t en">📐 Size</div>
+    <div class="card-t ur" style="display:none">📐 سائز</div>
+    <div class="szgrid">
+      <div class="sz on" onclick="setSz(this,512,512)"><span class="sz-l">1:1</span><span class="sz-s">Instagram</span></div>
+      <div class="sz" onclick="setSz(this,512,910)"><span class="sz-l">9:16</span><span class="sz-s">Reels/TikTok</span></div>
+      <div class="sz" onclick="setSz(this,910,512)"><span class="sz-l">16:9</span><span class="sz-s">YouTube</span></div>
+      <div class="sz" onclick="setSz(this,512,680)"><span class="sz-l">3:4</span><span class="sz-s">Pinterest</span></div>
+      <div class="sz" onclick="setSz(this,680,512)"><span class="sz-l">4:3</span><span class="sz-s">Facebook</span></div>
+      <div class="sz" onclick="setSz(this,768,768)"><span class="sz-l">HD</span><span class="sz-s">High Res</span></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="card">
+    <div class="card-t en">⚙️ Settings</div>
+    <div class="card-t ur" style="display:none">⚙️ ترتیبات</div>
+    <div class="row2">
+      <div>
+        <span class="lbl en">Quality</span><span class="lbl ur" style="display:none">معیار</span>
+        <select class="inp" id="qualSel"><option value="low">Fast</option><option value="med" selected>Medium</option><option value="high">High</option></select>
+      </div>
+      <div>
+        <span class="lbl en">Count</span><span class="lbl ur" style="display:none">تعداد</span>
+        <select class="inp" id="cntSel"><option value="1" selected>1 Image</option><option value="2">2 Images</option><option value="4">4 Images</option></select>
+      </div>
+    </div>
+    <span class="lbl en">Negative Prompt</span><span class="lbl ur" style="display:none">نہ چاہیے</span>
+    <input class="inp" id="negInp" placeholder="blurry, ugly, low quality...">
+    <span class="lbl en">Seed</span><span class="lbl ur" style="display:none">بیج</span>
+    <input class="inp" id="seedInp" type="number" placeholder="Random">
+  </div>
+
+  <!-- QUOTA -->
+  <div class="card" style="padding:10px">
+    <div class="quota">
+      <span style="font-size:10px;color:var(--text2)" class="en">Free Daily</span>
+      <span style="font-size:10px;color:var(--text2)" class="ur" style="display:none">روزانہ مفت</span>
+      <div class="qbar"><div class="qfill" id="qfill" style="width:100%"></div></div>
+      <span class="qtxt" id="qtxt">10/10</span>
+    </div>
+  </div>
+
+  <!-- GEN BTN -->
+  <button class="gbtn" id="genBtn" onclick="doGenerate()">
+    ✨ <span class="en">Generate Image</span><span class="ur" style="display:none">تصویر بنائیں</span>
+  </button>
+
+  <!-- RESULT -->
+  <div class="result" style="margin-top:10px">
+    <div class="res-hdr">
+      <span class="res-t en">Result</span>
+      <span class="res-t ur" style="display:none">نتیجہ</span>
+    </div>
+    <div class="img-area" id="imgArea">
+      <div class="empty" id="emptyDiv">
+        <div class="empty-i">🎨</div>
+        <div class="empty-t en">Image will appear here</div>
+        <div class="empty-t ur" style="display:none">تصویر یہاں آئے گی</div>
+      </div>
+      <div class="loader" id="loaderDiv">
+        <div class="spin"></div>
+        <div class="load-t en">Creating image...</div>
+        <div class="load-t ur" style="display:none">تصویر بن رہی ہے...</div>
+        <div class="load-b"><div class="load-p"></div></div>
+        <div class="load-s" id="loadStep">Starting...</div>
+      </div>
+      <img id="genImg" src="" alt="Generated Image" onclick="openModal(this.src)">
+    </div>
+    <div class="tools" id="toolsDiv">
+      <button class="tool" onclick="dlImg()">⬇️ <span class="en">Download</span><span class="ur" style="display:none">ڈاؤن لوڈ</span></button>
+      <button class="tool" onclick="favImg()">❤️ <span class="en">Save</span><span class="ur" style="display:none">محفوظ</span></button>
+      <button class="tool" onclick="shareImg()">📤 <span class="en">Share</span><span class="ur" style="display:none">شیئر</span></button>
+      <button class="tool" onclick="doGenerate()">🔄 <span class="en">Again</span><span class="ur" style="display:none">دوبارہ</span></button>
+      <button class="tool" onclick="goEditor()">✏️ <span class="en">Edit</span><span class="ur" style="display:none">ترمیم</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div class="page" id="p-gal">
+  <div class="gal-top">
+    <div class="gal-t en">🖼 Gallery</div>
+    <div class="gal-t ur" style="display:none">🖼 گیلری</div>
+    <button class="etool" onclick="clearGal()" style="color:#ff6b6b">🗑 Clear</button>
+  </div>
+  <div class="gfiltrs">
+    <button class="gf on" onclick="filtGal('all',this)">All</button>
+    <button class="gf" onclick="filtGal('fav',this)">❤️ Fav</button>
+  </div>
+  <div class="ggrid" id="galGrid"><div class="gempty">No images yet</div></div>
+</div>
+
+<!-- EDITOR PAGE -->
+<div class="page" id="p-edit">
+  <div class="edit-t en">✏️ Editor</div>
+  <div class="edit-t ur" style="display:none">✏️ ایڈیٹر</div>
+  <div class="etools">
+    <button class="etool" onclick="document.getElementById('editUp').click()">📁 <span class="en">Upload</span><span class="ur" style="display:none">لوڈ</span></button>
+    <button class="etool" onclick="dlEdited()">⬇️ <span class="en">Save</span><span class="ur" style="display:none">محفوظ</span></button>
+    <button class="etool" onclick="resetEdit()">↩️ Reset</button>
+  </div>
+  <input type="file" id="editUp" accept="image/*" style="display:none" onchange="loadEditImg(event)">
+  <div class="ecanvas"><canvas id="editCanvas"></canvas><div class="ecmt" id="ecmt">Upload or send image from gallery</div></div>
+  <div class="card">
+    <div class="card-t">🎨 Filters</div>
+    <div class="fgrid">
+      <div class="filtr" onclick="applyF('none',this)">Original</div>
+      <div class="filtr" onclick="applyF('grayscale(100%)',this)">B&W</div>
+      <div class="filtr" onclick="applyF('sepia(80%)',this)">Sepia</div>
+      <div class="filtr" onclick="applyF('saturate(200%)',this)">Vivid</div>
+      <div class="filtr" onclick="applyF('hue-rotate(90deg)',this)">Hue</div>
+      <div class="filtr" onclick="applyF('invert(90%)',this)">Invert</div>
+      <div class="filtr" onclick="applyF('contrast(150%)',this)">Contrast</div>
+      <div class="filtr" onclick="applyF('blur(2px)',this)">Blur</div>
+      <div class="filtr" onclick="applyF('brightness(120%) contrast(80%) saturate(60%)',this)">Fade</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-t">⚙️ Adjust</div>
+    <div class="sldr-w"><div class="sldr-l">Brightness <span class="sldr-v" id="bv">100%</span></div><input type="range" min="0" max="200" value="100" oninput="adjEdit('brightness',this.value,'%');bv.textContent=this.value+'%'"></div>
+    <div class="sldr-w"><div class="sldr-l">Contrast <span class="sldr-v" id="cv">100%</span></div><input type="range" min="0" max="200" value="100" oninput="adjEdit('contrast',this.value,'%');cv.textContent=this.value+'%'"></div>
+    <div class="sldr-w"><div class="sldr-l">Saturation <span class="sldr-v" id="sv">100%</span></div><input type="range" min="0" max="300" value="100" oninput="adjEdit('saturate',this.value,'%');sv.textContent=this.value+'%'"></div>
+  </div>
+  <div class="card">
+    <div class="card-t">T Text</div>
+    <input class="inp" id="txtInp" placeholder="Your text...">
+    <div class="col-row">
+      <div class="csw on" style="background:#fff" onclick="setTC('#fff',this)"></div>
+      <div class="csw" style="background:#000" onclick="setTC('#000',this)"></div>
+      <div class="csw" style="background:#ff6b9d" onclick="setTC('#ff6b9d',this)"></div>
+      <div class="csw" style="background:#6c63ff" onclick="setTC('#6c63ff',this)"></div>
+      <div class="csw" style="background:#00d4aa" onclick="setTC('#00d4aa',this)"></div>
+      <div class="csw" style="background:#ffd700" onclick="setTC('#ffd700',this)"></div>
+    </div>
+    <button class="abtn" onclick="addTxt()">Add Text</button>
+  </div>
+</div>
+
+<!-- TEMPLATES PAGE -->
+<div class="page" id="p-tpl">
+  <div class="tpl-t en">📱 Templates</div>
+  <div class="tpl-t ur" style="display:none">📱 نمونے</div>
+  <div class="tcats">
+    <button class="tcat on" onclick="filtTpl('all',this)">All</button>
+    <button class="tcat" onclick="filtTpl('social',this)">📱 Social</button>
+    <button class="tcat" onclick="filtTpl('islamic',this)">🕌 Islamic</button>
+    <button class="tcat" onclick="filtTpl('biz',this)">💼 Business</button>
+  </div>
+  <div class="tgrid" id="tplGrid"></div>
+</div>
+
+<!-- SETTINGS PAGE -->
+<div class="page" id="p-set">
+  <div style="font-size:17px;font-weight:800;margin-bottom:10px">⚙️ Settings</div>
+  <div class="set-s">
+    <div class="set-h">🎨 Appearance</div>
+    <div class="set-i"><div><div class="si-l">Dark Mode</div><div class="si-s">Switch theme</div></div><div class="tog on" id="darkTog" onclick="toggleTheme()"></div></div>
+    <div class="set-i"><div><div class="si-l">Urdu Language</div><div class="si-s">اردو زبان</div></div><div class="tog" id="urduTog" onclick="toggleLang()"></div></div>
+  </div>
+  <div class="set-s">
+    <div class="set-h">🖼 Generation</div>
+    <div class="set-i"><div><div class="si-l">Auto Save</div><div class="si-s">Save to gallery automatically</div></div><div class="tog on" id="autoTog" onclick="this.classList.toggle('on')"></div></div>
+    <div class="set-i"><div><div class="si-l">Safe Mode</div><div class="si-s">Filter content</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+  </div>
+  <div class="set-s">
+    <div class="set-h">📊 Stats</div>
+    <div class="set-i"><div><div class="si-l">Total Generated</div><div class="si-s" id="statTotal">0 images</div></div><span>📈</span></div>
+    <div class="set-i"><div><div class="si-l">Saved</div><div class="si-s" id="statSaved">0 images</div></div><span>🖼</span></div>
+    <div class="set-i"><div><div class="si-l">Clear All</div><div class="si-s" style="color:#ff6b6b">Delete everything</div></div><button class="etool" style="color:#ff6b6b" onclick="clearAll()">Clear</button></div>
+  </div>
+  <div class="set-s">
+    <div class="set-h">💎 Pro</div>
+    <div class="set-i"><div><div class="si-l">Upgrade — $2.99/month</div><div class="si-s">Unlimited • 4K • No watermark</div></div><button class="hbtn-pro" onclick="toast('💎 Pro جلد!')">Upgrade</button></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bni on" onclick="goPage('gen',this)" id="bn-gen"><span class="bni-ico">✨</span>Generate</button>
+  <button class="bni" onclick="goPage('gal',this)" id="bn-gal"><span class="bni-ico">🖼</span>Gallery</button>
+  <button class="bni" onclick="goPage('edit',this)" id="bn-edit"><span class="bni-ico">✏️</span>Editor</button>
+  <button class="bni" onclick="goPage('tpl',this)" id="bn-tpl"><span class="bni-ico">📱</span>Templates</button>
+  <button class="bni" onclick="goPage('set',this)" id="bn-set"><span class="bni-ico">⚙️</span>Settings</button>
+</nav>
+
+<!-- MODAL -->
+<div class="moverlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" style="position:relative">
+    <button class="mc" onclick="closeModal()">×</button>
+    <div style="font-size:12px;font-weight:700;color:var(--text2)" id="mPrompt"></div>
+    <img class="mimg" id="mImg" src="" alt="">
+    <div class="macts">
+      <button class="mact mdl" onclick="dlImg()">⬇ Download</button>
+      <button class="mact mfv" onclick="favImg()">❤️ Save</button>
+      <button class="mact msh" onclick="shareImg()">📤 Share</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+var curStyle='realistic photo, highly detailed';
+var curW=512,curH=512;
+var gallery=JSON.parse(localStorage.getItem('rf_gal')||'[]');
+var daily=parseInt(localStorage.getItem('rf_daily')||'0');
+var dayDate=localStorage.getItem('rf_date')||'';
+var total=parseInt(localStorage.getItem('rf_total')||'0');
+var isUrdu=false,isDark=true;
+var curImgSrc='';
+var editCtx=null,editOrigImg=null,curFilter='';
+var adjF={brightness:100,contrast:100,saturate:100};
+var txtColor='#fff';
+
+if(dayDate!==new Date().toDateString()){daily=0;localStorage.setItem('rf_date',new Date().toDateString());}
+
+var ideas=[
+  {i:'🕌',t:'Mosque at sunset'},
+  {i:'🦁',t:'Lion golden light'},
+  {i:'🏔',t:'Mountain snow'},
+  {i:'🌊',t:'Ocean waves'},
+  {i:'🚀',t:'Rocket in space'},
+  {i:'🐉',t:'Fantasy dragon'},
+  {i:'🌸',t:'Cherry blossom'},
+  {i:'🏙',t:'Dubai night'},
+  {i:'🦅',t:'Eagle flying'},
+  {i:'🌅',t:'Desert sunrise'},
+];
+
+var suggs=['golden hour','8k ultra','cinematic','photorealistic','vibrant','detailed','dramatic','stunning'];
+
+var prompts=[
+  'A majestic lion standing on a mountain, golden sunset',
+  'Beautiful mosque at golden sunset, photorealistic',
+  'Futuristic Dubai cityscape at night, neon lights',
+  'Cute cartoon cat in garden, vibrant colors',
+  'Snow mountains with clear blue sky, 8k',
+  'Arabic calligraphy art, golden on black',
+  'Eagle flying over green valley, cinematic',
+  'Ramadan lanterns glowing at night, detailed',
+];
+
+var templates=[
+  {c:'social',i:'📸',n:'Instagram Post',s:'1080×1080',bg:'#833ab4',b:'free'},
+  {c:'social',i:'📱',n:'Story/Reels',s:'1080×1920',bg:'#fd1d1d',b:'hot'},
+  {c:'social',i:'▶️',n:'YouTube Thumb',s:'1280×720',bg:'#ff0000',b:'free'},
+  {c:'social',i:'🎵',n:'TikTok Cover',s:'1080×1920',bg:'#010101',b:'hot'},
+  {c:'social',i:'💼',n:'LinkedIn',s:'1584×396',bg:'#0077b5',b:'free'},
+  {c:'social',i:'💬',n:'WhatsApp',s:'1080×1920',bg:'#25d366',b:'free'},
+  {c:'islamic',i:'🕌',n:'Eid Card',s:'1080×1080',bg:'#2d6a4f',b:'hot'},
+  {c:'islamic',i:'🌙',n:'Ramadan',s:'1080×1080',bg:'#1a1a5e',b:'free'},
+  {c:'islamic',i:'📿',n:'Dua Card',s:'1080×1080',bg:'#4a0080',b:'free'},
+  {c:'islamic',i:'🕋',n:'Hajj Card',s:'1080×1080',bg:'#8B6914',b:'free'},
+  {c:'biz',i:'💳',n:'Business Card',s:'3.5×2"',bg:'#2c3e50',b:'free'},
+  {c:'biz',i:'📊',n:'Presentation',s:'1920×1080',bg:'#3498db',b:'hot'},
+  {c:'biz',i:'📢',n:'Ad Banner',s:'1200×628',bg:'#e74c3c',b:'free'},
+  {c:'biz',i:'📜',n:'Quote Card',s:'1080×1080',bg:'#8e44ad',b:'hot'},
+];
+
+function init(){
+  document.getElementById('ideasWrap').innerHTML=ideas.map(x=>`<div class="idea" onclick="useIdea('${x.t}')"><span class="idea-i">${x.i}</span><div class="idea-t">${x.t}</div></div>`).join('');
+  document.getElementById('suggsWrap').innerHTML=suggs.map(s=>`<div class="sugg" onclick="addSugg('${s}')">${s}</div>`).join('');
+  renderTpl('all');
+  updateQ();
+  updateStats();
+}
+
+function useIdea(t){document.getElementById('promptInp').value=t;document.getElementById('cc').textContent=t.length+'/500';toast('💡 Idea added!');}
+function addSugg(s){var inp=document.getElementById('promptInp');inp.value=(inp.value+', '+s).replace(/^, /,'');document.getElementById('cc').textContent=inp.value.length+'/500';}
+function randPrompt(){var p=prompts[Math.floor(Math.random()*prompts.length)];document.getElementById('promptInp').value=p;document.getElementById('cc').textContent=p.length+'/500';toast('🎲 Random!');}
+function improveP(){var inp=document.getElementById('promptInp');if(!inp.value.trim()){toast('⚠️ Write prompt first');return;}inp.value=inp.value+', highly detailed, professional, 8k quality, stunning';document.getElementById('cc').textContent=inp.value.length+'/500';toast('✨ Improved!');}
+
+function setSt(el,s){document.querySelectorAll('.st').forEach(x=>x.classList.remove('on'));el.classList.add('on');curStyle=s;}
+function setSz(el,w,h){document.querySelectorAll('.sz').forEach(x=>x.classList.remove('on'));el.classList.add('on');curW=w;curH=h;}
+
+function doGenerate(){
+  var prompt=document.getElementById('promptInp').value.trim();
+  if(!prompt){toast('⚠️ پہلے prompt لکھیں!');return;}
+  if(daily>=10){toast('⚡ آج کی 10 تصاویر مکمل!');return;}
+
+  var btn=document.getElementById('genBtn');
+  btn.disabled=true;
+  document.getElementById('emptyDiv').style.display='none';
+  document.getElementById('genImg').style.display='none';
+  document.getElementById('toolsDiv').classList.remove('on');
+  document.getElementById('loaderDiv').classList.add('on');
+
+  var steps=['AI شروع...','تصویر بن رہی ہے...','Details add...','تقریباً تیار...'];
+  var si=0;
+  var iv=setInterval(function(){
+    var el=document.getElementById('loadStep');
+    if(el) el.textContent=steps[si++%steps.length];
+  },900);
+
+  function showImg(blob){
+    clearInterval(iv);
+    var url=URL.createObjectURL(blob);
+    document.getElementById('loaderDiv').classList.remove('on');
+    var imgEl=document.getElementById('genImg');
+    imgEl.src=url;
+    imgEl.style.display='block';
+    document.getElementById('toolsDiv').classList.add('on');
+    curImgSrc=url;
+    btn.disabled=false;
+    daily++;total++;
+    localStorage.setItem('rf_daily',daily);
+    localStorage.setItem('rf_total',total);
+    updateQ();updateStats();
+    if(document.getElementById('autoTog').classList.contains('on')){saveGal(url,prompt);}
+    toast('🎨 تصویر تیار ہوگئی!');
+  }
+
+  function showErr(msg){
+    clearInterval(iv);
+    document.getElementById('loaderDiv').classList.remove('on');
+    document.getElementById('emptyDiv').style.display='block';
+    btn.disabled=false;
+    toast(msg||'❌ مسئلہ ہوا۔ دوبارہ try کریں۔');
+  }
+
+  var fullPrompt=prompt+', '+curStyle+', high quality, detailed, masterpiece';
+
+  // Hugging Face Inference API - Free
+  fetch('https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-2-1',{
+    method:'POST',
+    headers:{
+      'Authorization':'Bearer hf_demo',
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify({
+      inputs: fullPrompt,
+      parameters:{
+        width: curW,
+        height: curH,
+        num_inference_steps: 20,
+        guidance_scale: 7.5
+      }
+    })
+  })
+  .then(function(r){
+    if(r.ok) return r.blob();
+    // Try with Pollinations as fallback
+    return tryPollinations();
+  })
+  .then(function(result){
+    if(result instanceof Blob){
+      showImg(result);
+    }
+  })
+  .catch(function(){
+    tryPollinations();
+  });
+
+  function tryPollinations(){
+    var seed=Math.floor(Math.random()*99999);
+    var url='https://image.pollinations.ai/prompt/'+encodeURIComponent(fullPrompt)+'?width='+curW+'&height='+curH+'&seed='+seed+'&nologo=true';
+    var img=document.createElement('img');
+    var t=setTimeout(function(){showErr('⏱ وقت زیادہ لگا۔ دوبارہ try کریں۔');},35000);
+    img.onload=function(){
+      clearTimeout(t);
+      clearInterval(iv);
+      document.getElementById('loaderDiv').classList.remove('on');
+      var imgEl=document.getElementById('genImg');
+      imgEl.src=url;
+      imgEl.style.display='block';
+      document.getElementById('toolsDiv').classList.add('on');
+      curImgSrc=url;
+      btn.disabled=false;
+      daily++;total++;
+      localStorage.setItem('rf_daily',daily);
+      localStorage.setItem('rf_total',total);
+      updateQ();updateStats();
+      if(document.getElementById('autoTog').classList.contains('on')){saveGal(url,prompt);}
+      toast('🎨 تصویر تیار!');
+    };
+    img.onerror=function(){clearTimeout(t);showErr('❌ Internet check کریں۔');};
+    img.src=url;
+  }
+}
+
+function updateQ(){
+  var rem=Math.max(0,10-daily);
+  document.getElementById('qfill').style.width=(rem/10*100)+'%';
+  document.getElementById('qtxt').textContent=rem+'/10';
+}
+
+function dlImg(){
+  if(!curImgSrc){toast('⚠️ پہلے image بنائیں');return;}
+  var a=document.createElement('a');a.href=curImgSrc;a.download='rado_fazai_'+Date.now()+'.jpg';a.target='_blank';a.click();
+  toast('✅ Downloading...');
+}
+
+function favImg(){
+  if(!curImgSrc){toast('⚠️ پہلے image بنائیں');return;}
+  saveGal(curImgSrc,document.getElementById('promptInp').value||'Untitled');
+  toast('❤️ Gallery میں محفوظ!');
+}
+
+function shareImg(){
+  if(!curImgSrc){toast('⚠️ پہلے image بنائیں');return;}
+  if(navigator.share){navigator.share({title:'Rado FazAi',text:'AI Generated Image',url:curImgSrc});}
+  else{navigator.clipboard.writeText(curImgSrc);toast('🔗 Link copied!');}
+}
+
+function goEditor(){
+  if(!curImgSrc){toast('⚠️ پہلے image بنائیں');return;}
+  goPage('edit',document.getElementById('bn-edit'));
+  loadFromUrl(curImgSrc);
+}
+
+function saveGal(src,prompt){
+  gallery.unshift({id:Date.now(),src:src,prompt:prompt,fav:false,date:new Date().toLocaleDateString()});
+  if(gallery.length>50)gallery.pop();
+  localStorage.setItem('rf_gal',JSON.stringify(gallery));
+  updateStats();
+}
+
+function renderGal(filter){
+  var items=filter==='fav'?gallery.filter(g=>g.fav):gallery;
+  var g=document.getElementById('galGrid');
+  if(!items.length){g.innerHTML='<div class="gempty">No images yet</div>';return;}
+  g.innerHTML=items.map(x=>`<div class="gitem"><img src="${x.src}" loading="lazy"><div class="gover"><div class="gbtns"><button class="gbx" onclick="openModal('${x.src}')">👁</button><button class="gbx" onclick="gDl('${x.src}')">⬇</button><button class="gbx" onclick="gDel(${x.id})">🗑</button></div></div></div>`).join('');
+}
+
+function filtGal(f,el){document.querySelectorAll('.gf').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderGal(f);}
+function gDl(src){var a=document.createElement('a');a.href=src;a.download='rf_'+Date.now()+'.jpg';a.target='_blank';a.click();}
+function gDel(id){gallery=gallery.filter(x=>x.id!==id);localStorage.setItem('rf_gal',JSON.stringify(gallery));renderGal('all');updateStats();}
+function clearGal(){if(confirm('Delete all images?')){gallery=[];localStorage.setItem('rf_gal','[]');renderGal('all');updateStats();toast('🗑 Cleared');}}
+function clearAll(){if(confirm('Clear everything?')){localStorage.clear();gallery=[];daily=0;total=0;updateQ();updateStats();toast('✅ Done');}}
+function updateStats(){document.getElementById('statTotal').textContent=total+' images';document.getElementById('statSaved').textContent=gallery.length+' images';}
+
+function renderTpl(cat){
+  var items=cat==='all'?templates:templates.filter(t=>t.c===cat);
+  document.getElementById('tplGrid').innerHTML=items.map(t=>`<div class="tcard" onclick="useTpl('${t.n}')"><div class="tprev" style="background:${t.bg}22"><span>${t.i}</span><span class="tbadge ${t.b==='hot'?'tbh':'tbf'}">${t.b==='hot'?'🔥':'FREE'}</span></div><div class="tlbl"><div class="tn">${t.n}</div><div class="ts">${t.s}</div></div></div>`).join('');
+}
+function filtTpl(c,el){document.querySelectorAll('.tcat').forEach(b=>b.classList.remove('on'));el.classList.add('on');renderTpl(c);}
+function useTpl(n){goPage('gen',document.getElementById('bn-gen'));document.getElementById('promptInp').value='Create '+n+', professional, high quality';document.getElementById('cc').textContent=document.getElementById('promptInp').value.length+'/500';toast('📱 '+n+' loaded!');}
+
+function loadEditImg(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){loadFromUrl(ev.target.result);};r.readAsDataURL(f);}
+function loadFromUrl(src){var img=new Image();img.crossOrigin='anonymous';img.onload=function(){editOrigImg=img;var c=document.getElementById('editCanvas');var mw=window.innerWidth-48;var r=img.width/img.height;c.width=mw;c.height=mw/r;editCtx=c.getContext('2d');editCtx.drawImage(img,0,0,c.width,c.height);c.style.display='block';document.getElementById('ecmt').style.display='none';toast('✅ Image loaded!');};img.src=src;}
+function applyF(f,el){document.querySelectorAll('.filtr').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');curFilter=f==='none'?'':f;document.getElementById('editCanvas').style.filter=curFilter;}
+function adjEdit(p,v,u){adjF[p]=v;document.getElementById('editCanvas').style.filter='brightness('+adjF.brightness+'%) contrast('+adjF.contrast+'%) saturate('+adjF.saturate+'%)'+(curFilter?' '+curFilter:'');}
+function setTC(c,el){document.querySelectorAll('.csw').forEach(s=>s.classList.remove('on'));el.classList.add('on');txtColor=c;}
+function addTxt(){if(!editCtx){toast('⚠️ Load image first');return;}var txt=document.getElementById('txtInp').value;if(!txt)return;var c=document.getElementById('editCanvas');editCtx.font='bold 28px Outfit';editCtx.fillStyle=txtColor;editCtx.textAlign='center';editCtx.shadowColor='rgba(0,0,0,0.8)';editCtx.shadowBlur=6;editCtx.fillText(txt,c.width/2,c.height-20);toast('✅ Text added!');}
+function dlEdited(){var c=document.getElementById('editCanvas');if(!c.width){toast('⚠️ Load image first');return;}var a=document.createElement('a');a.download='edited_'+Date.now()+'.png';a.href=c.toDataURL();a.click();toast('✅ Saved!');}
+function resetEdit(){if(editOrigImg&&editCtx){var c=document.getElementById('editCanvas');editCtx.drawImage(editOrigImg,0,0,c.width,c.height);c.style.filter='';curFilter='';document.querySelectorAll('.filtr').forEach(b=>b.classList.remove('on'));toast('↩️ Reset!');}}
+
+function openModal(src){curImgSrc=src;document.getElementById('mImg').src=src;document.getElementById('mPrompt').textContent=document.getElementById('promptInp').value||'AI Image';document.getElementById('modal').classList.add('on');}
+function closeModal(){document.getElementById('modal').classList.remove('on');}
+
+function goPage(p,el){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.bni').forEach(x=>x.classList.remove('on'));
+  document.getElementById('p-'+p).classList.add('active');
+  if(el)el.classList.add('on');
+  if(p==='gal')renderGal('all');
+  if(p==='tpl')renderTpl('all');
+  window.scrollTo(0,0);
+}
+
+function toggleTheme(){isDark=!isDark;document.documentElement.setAttribute('data-theme',isDark?'dark':'light');document.getElementById('thBtn').textContent=isDark?'🌙':'☀️';var t=document.getElementById('darkTog');if(t)isDark?t.classList.add('on'):t.classList.remove('on');}
+function toggleLang(){isUrdu=!isUrdu;document.querySelectorAll('.en').forEach(e=>e.style.display=isUrdu?'none':'');document.querySelectorAll('.ur').forEach(e=>e.style.display=isUrdu?'':'none');document.getElementById('lgBtn').textContent=isUrdu?'English':'اردو';var t=document.getElementById('urduTog');if(t)isUrdu?t.classList.add('on'):t.classList.remove('on');toast(isUrdu?'✅ اردو!':'✅ English!');}
+
+function toast(msg){var t=document.getElementById('toastEl');t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},2800);}
+
+init();
+</script>
+</body>
+</html>
